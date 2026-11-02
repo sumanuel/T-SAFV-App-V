@@ -83,12 +83,14 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
   if (!asociacionId) {
     return (
       <SafeAreaView
+        edges={["top", "left", "right"]}
         style={[styles.safe, { backgroundColor: colors.background }]}
       >
         <ScrollView contentContainerStyle={styles.container}>
           <WorkshopScreenHeader
             onBack={onBack}
             section="Trazabilidad"
+            badgeIcon="git-merge-outline"
             title="Traza"
             subtitle="Registro de trazabilidad operativa."
           />
@@ -119,7 +121,10 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
   }
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <FlatList
         data={loading ? [] : filtered}
         keyExtractor={(item, idx) => String(item.id ?? idx)}
@@ -132,6 +137,7 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
             <WorkshopScreenHeader
               onBack={onBack}
               section="Trazabilidad"
+              badgeIcon="git-merge-outline"
               title="Traza"
               subtitle={
                 activeAssociation?.nombre ||
@@ -204,7 +210,11 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
                 Sin registros
               </Text>
               <Text style={[styles.emptyMsg, { color: colors.textSecondary }]}>
-                No hay trazas que coincidan con los filtros aplicados.
+                {startDate && endDate
+                  ? startDate === endDate
+                    ? `No hay registros el ${startDate}. Cambia las fechas para ver otros días.`
+                    : `No hay registros entre ${startDate} y ${endDate}, o no coinciden con la búsqueda.`
+                  : "No hay trazas que coincidan con los filtros aplicados."}
               </Text>
             </View>
           )

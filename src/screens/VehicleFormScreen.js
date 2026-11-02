@@ -141,7 +141,10 @@ export default function VehicleFormScreen({
   let startIndex = 0;
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
@@ -154,6 +157,7 @@ export default function VehicleFormScreen({
           <WorkshopScreenHeader
             onBack={onBack}
             section="Unidades"
+            badgeIcon="bus-outline"
             title={isEditing ? "Editar unidad" : "Nueva unidad"}
             subtitle={
               activeAssociation

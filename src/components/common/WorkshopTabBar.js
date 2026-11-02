@@ -71,6 +71,7 @@ export default function WorkshopTabBar({ activeTab, onChange, visibleTabs }) {
               style={styles.tabButton}
             >
               <View
+                key={selected ? "on" : "off"}
                 style={[
                   styles.iconWrap,
                   {

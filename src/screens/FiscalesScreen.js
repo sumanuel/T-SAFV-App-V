@@ -69,6 +69,7 @@ export default function FiscalesScreen({
   if (!asociacionId) {
     return (
       <SafeAreaView
+        edges={["top", "left", "right"]}
         style={[styles.safe, { backgroundColor: colors.background }]}
       >
         <ScrollView contentContainerStyle={styles.container}>
@@ -106,7 +107,10 @@ export default function FiscalesScreen({
   }
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <ScrollView contentContainerStyle={styles.container}>
         <WorkshopScreenHeader
           onBack={onBack}

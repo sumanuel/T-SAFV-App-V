@@ -54,6 +54,7 @@ export default function WorkshopMoreScreen({
 
   return (
     <SafeAreaView
+      edges={["top", "left", "right"]}
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
       <ScrollView
@@ -63,6 +64,7 @@ export default function WorkshopMoreScreen({
         <WorkshopScreenHeader
           onBack={onBack}
           section="Configuracion"
+          badgeIcon="settings-outline"
           subtitle="Agrupa la administración de la asociación y las preferencias de la app en una sola vista ordenada."
           title="Mas opciones"
         />

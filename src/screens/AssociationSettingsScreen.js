@@ -117,6 +117,7 @@ export default function AssociationSettingsScreen({ onBack, userProfile }) {
 
   return (
     <SafeAreaView
+      edges={["top", "left", "right"]}
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
       <KeyboardAvoidingView
@@ -131,6 +132,7 @@ export default function AssociationSettingsScreen({ onBack, userProfile }) {
           <WorkshopScreenHeader
             onBack={onBack}
             section="Configuración"
+            badgeIcon="business-outline"
             title="Datos de la asociación"
             subtitle="Identidad comercial, contexto activo y mantenimiento operativo de la asociación."
           />

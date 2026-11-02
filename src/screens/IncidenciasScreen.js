@@ -64,7 +64,10 @@ export default function IncidenciasScreen({
   );
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <FlatList
         data={loading || !asociacionId ? [] : filtered}
         keyExtractor={(item) => String(item.id)}
@@ -77,6 +80,7 @@ export default function IncidenciasScreen({
             <WorkshopScreenHeader
               onBack={onBack}
               section="Control"
+              badgeIcon="alert-circle-outline"
               title="Incidencias"
               subtitle={
                 activeAssociation?.nombre ||

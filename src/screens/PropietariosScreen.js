@@ -184,6 +184,7 @@ export default function PropietariosScreen({
   if (!asociacionId) {
     return (
       <SafeAreaView
+        edges={["top", "left", "right"]}
         style={[styles.safe, { backgroundColor: colors.background }]}
       >
         <ScrollView contentContainerStyle={styles.container}>
@@ -228,12 +229,14 @@ export default function PropietariosScreen({
 
     return (
       <SafeAreaView
+        edges={["top", "left", "right"]}
         style={[styles.safe, { backgroundColor: colors.background }]}
       >
         <ScrollView contentContainerStyle={styles.container}>
           <WorkshopScreenHeader
             onBack={backToList}
             section="Ficha propietario"
+            badgeIcon="person-outline"
             title={isOwnerSelfService ? "Mis datos" : "Propietario"}
             subtitle={
               isOwnerSelfService
@@ -276,7 +279,10 @@ export default function PropietariosScreen({
   }
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <FlatList
         data={loading ? [] : filtered}
         keyExtractor={(propietario, index) =>

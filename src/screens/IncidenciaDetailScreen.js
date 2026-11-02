@@ -89,11 +89,15 @@ export default function IncidenciaDetailScreen({
   ];
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <ScrollView contentContainerStyle={styles.container}>
         <WorkshopScreenHeader
           onBack={onBack}
           section="Control"
+          badgeIcon="alert-circle-outline"
           title="Incidencia"
           subtitle={getTipoLabel(incidencia.tipo)}
         />

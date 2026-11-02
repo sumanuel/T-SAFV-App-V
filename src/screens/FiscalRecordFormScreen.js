@@ -194,7 +194,10 @@ export default function FiscalRecordFormScreen({
   };
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
@@ -207,6 +210,7 @@ export default function FiscalRecordFormScreen({
           <WorkshopScreenHeader
             onBack={onBack}
             section="Fiscalización"
+            badgeIcon="clipboard-outline"
             title="Registrar fiscalización"
             subtitle={activeAssociation?.nombre || "Sin asociación activa"}
           />

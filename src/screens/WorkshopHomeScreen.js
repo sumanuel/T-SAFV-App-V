@@ -133,6 +133,7 @@ export default function WorkshopHomeScreen({
   if (!hasAssociation && associationsLoadError) {
     return (
       <SafeAreaView
+        edges={["top", "left", "right"]}
         style={[styles.safe, { backgroundColor: colors.background }]}
       >
         <ScrollView contentContainerStyle={styles.container}>
@@ -150,6 +151,7 @@ export default function WorkshopHomeScreen({
   if (!hasAssociation) {
     return (
       <SafeAreaView
+        edges={["top", "left", "right"]}
         style={[styles.safe, { backgroundColor: colors.background }]}
       >
         <KeyboardAvoidingView
@@ -193,7 +195,10 @@ export default function WorkshopHomeScreen({
   }
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <FlatList
         data={loading ? [] : filtered}
         keyExtractor={(unit) => String(unit.id)}

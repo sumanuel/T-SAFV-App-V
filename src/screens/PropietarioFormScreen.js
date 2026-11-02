@@ -188,7 +188,10 @@ export default function PropietarioFormScreen({
   ];
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
@@ -201,6 +204,7 @@ export default function PropietarioFormScreen({
           <WorkshopScreenHeader
             onBack={onBack}
             section="Ficha propietario"
+            badgeIcon="person-outline"
             title={
               isOwnerSelfService
                 ? "Mis datos"

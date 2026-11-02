@@ -167,7 +167,10 @@ export default function IncidenciaFormScreen({ initialUnit, onBack, onSaved }) {
   ];
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
@@ -179,6 +182,7 @@ export default function IncidenciaFormScreen({ initialUnit, onBack, onSaved }) {
           <WorkshopScreenHeader
             onBack={onBack}
             section="Control"
+            badgeIcon="alert-circle-outline"
             title="Registrar incidencia"
             subtitle={activeAssociation?.nombre || "Sin asociación activa"}
           />

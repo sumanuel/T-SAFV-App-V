@@ -59,7 +59,10 @@ export default function MemberInvitationsScreen({
   };
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
@@ -71,6 +74,7 @@ export default function MemberInvitationsScreen({
           <WorkshopScreenHeader
             onBack={onBack}
             section="Invitaciones"
+            badgeIcon="mail-outline"
             title="Invitaciones oficiales"
             subtitle="Envía la activación oficial a administradores, propietarios y fiscales de la asociación activa."
           />

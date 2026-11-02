@@ -182,7 +182,10 @@ export default function NotificationsScreen({ onBack, onUnreadCountChange }) {
   const unreadCount = notifications.filter((item) => !item.leida).length;
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       <ScrollView
         contentContainerStyle={styles.container}
         refreshControl={
@@ -195,6 +198,7 @@ export default function NotificationsScreen({ onBack, onUnreadCountChange }) {
         <WorkshopScreenHeader
           onBack={onBack}
           section="Notificaciones"
+          badgeIcon="notifications-outline"
           title="Notificaciones"
           subtitle="Avisos sobre tus unidades, invitaciones y periodo de prueba."
           rightAction={

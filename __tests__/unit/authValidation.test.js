@@ -5,7 +5,7 @@ import {
 
 describe("validateLoginForm", () => {
   it("pide correo y contrasena", () => {
-    const message = "Debes completar correo y contrasena.";
+    const message = "Debes completar correo y contraseña.";
     expect(validateLoginForm({ email: "", password: "" })).toBe(message);
     expect(validateLoginForm({ email: "a@b.c", password: "" })).toBe(message);
     expect(validateLoginForm({ email: "  ", password: "x" })).toBe(message);
@@ -40,7 +40,7 @@ describe("validateRegisterForm", () => {
 
   it("detecta que la confirmacion no coincide", () => {
     expect(validateRegisterForm({ ...valid, confirmPassword: "otra" })).toBe(
-      "La confirmacion de contrasena no coincide.",
+      "La confirmación de contraseña no coincide.",
     );
   });
 });

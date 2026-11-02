@@ -200,7 +200,7 @@ export default function NotificationsScreen({ onBack, onUnreadCountChange }) {
           section="Notificaciones"
           badgeIcon="notifications-outline"
           title="Notificaciones"
-          subtitle="Avisos sobre tus unidades, invitaciones y periodo de prueba."
+          subtitle="Avisos sobre tus unidades, invitaciones y período de prueba."
           rightAction={
             notifications.length > 0
               ? {

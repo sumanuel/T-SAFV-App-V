@@ -41,7 +41,7 @@ export const VEHICLE_SECTIONS = [
       },
       {
         key: "ano",
-        label: "Ano",
+        label: "Año",
         placeholder: "2020",
         keyboardType: "numeric",
         scrollY: 580,

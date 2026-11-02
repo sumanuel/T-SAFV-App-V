@@ -26,7 +26,7 @@ const tabConfig = [
   },
   {
     key: "more",
-    label: "Mas",
+    label: "Más",
     icon: "ellipsis-horizontal-circle-outline",
     activeIcon: "ellipsis-horizontal-circle",
   },

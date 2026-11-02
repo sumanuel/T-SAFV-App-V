@@ -87,12 +87,12 @@ export default function PropietarioFormScreen({
     ) {
       Alert.alert(
         "Datos incompletos",
-        "El correo electronico es obligatorio y debe ser valido.",
+        "El correo electrónico es obligatorio y debe ser válido.",
       );
       return;
     }
     if (!asociacionId) {
-      Alert.alert("Sin asociacion", "Selecciona una asociacion activa.");
+      Alert.alert("Sin asociación", "Selecciona una asociación activa.");
       return;
     }
 
@@ -116,7 +116,7 @@ export default function PropietarioFormScreen({
     } catch (error) {
       Alert.alert(
         isEditing ? "Error al actualizar" : "Error al crear",
-        error?.message || "No se pudo completar la operacion.",
+        error?.message || "No se pudo completar la operación.",
       );
     } finally {
       setSubmitting(false);
@@ -126,7 +126,7 @@ export default function PropietarioFormScreen({
   const fields = [
     {
       key: "rif_cedula",
-      label: "Identificacion (RIF / Cedula)",
+      label: "Identificación (RIF / Cédula)",
       placeholder: "V-12345678",
       autoCapitalize: "characters",
       ref: rifRef,
@@ -156,7 +156,7 @@ export default function PropietarioFormScreen({
     },
     {
       key: "telefono",
-      label: "Telefono",
+      label: "Teléfono",
       placeholder: "0414-0000000",
       keyboardType: "phone-pad",
       ref: telefonoRef,
@@ -166,7 +166,7 @@ export default function PropietarioFormScreen({
     },
     {
       key: "email",
-      label: "Correo electronico *",
+      label: "Correo electrónico *",
       placeholder: "correo@ejemplo.com",
       keyboardType: "email-address",
       autoCapitalize: "none",
@@ -177,8 +177,8 @@ export default function PropietarioFormScreen({
     },
     {
       key: "direccion",
-      label: "Direccion",
-      placeholder: "Direccion del propietario",
+      label: "Dirección",
+      placeholder: "Dirección del propietario",
       autoCapitalize: "sentences",
       ref: direccionRef,
       returnKeyType: "done",
@@ -215,7 +215,7 @@ export default function PropietarioFormScreen({
             subtitle={
               activeAssociation
                 ? activeAssociation.nombre
-                : "Sin asociacion activa"
+                : "Sin asociación activa"
             }
           />
 

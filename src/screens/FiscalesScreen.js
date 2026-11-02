@@ -77,7 +77,7 @@ export default function FiscalesScreen({
             onBack={onBack}
             section="Control"
             title="Fiscales"
-            subtitle="Fiscales disponibles en la asociacion activa."
+            subtitle="Fiscales disponibles en la asociación activa."
           />
           <View
             style={[
@@ -94,10 +94,10 @@ export default function FiscalesScreen({
               color={colors.textTertiary}
             />
             <Text style={[styles.emptyTitle, { color: colors.text }]}>
-              Sin asociacion activa
+              Sin asociación activa
             </Text>
             <Text style={[styles.emptyMsg, { color: colors.textSecondary }]}>
-              Crea o selecciona una asociacion desde Inicio para ver los
+              Crea o selecciona una asociación desde Inicio para ver los
               fiscales disponibles.
             </Text>
           </View>
@@ -116,7 +116,7 @@ export default function FiscalesScreen({
           onBack={onBack}
           section="Control"
           title="Fiscales"
-          subtitle="Fiscales disponibles en la asociacion activa."
+          subtitle="Fiscales disponibles en la asociación activa."
         />
 
         <View
@@ -131,7 +131,7 @@ export default function FiscalesScreen({
           <TextInput
             autoCapitalize="none"
             onChangeText={setSearchQuery}
-            placeholder="Buscar por cedula, nombre o correo"
+            placeholder="Buscar por cédula, nombre o correo"
             placeholderTextColor={colors.textTertiary}
             style={[
               styles.input,
@@ -274,7 +274,7 @@ export default function FiscalesScreen({
             </Text>
             <Text style={[styles.emptyMsg, { color: colors.textSecondary }]}>
               {canManageFiscales
-                ? "Agrega el primer fiscal a la asociacion usando el boton inferior."
+                ? "Agrega el primer fiscal a la asociación usando el botón inferior."
                 : "No hay fiscales registrados en la asociación activa."}
             </Text>
           </View>

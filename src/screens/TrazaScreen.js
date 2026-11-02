@@ -109,10 +109,10 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
               color={colors.textTertiary}
             />
             <Text style={[styles.emptyTitle, { color: colors.text }]}>
-              Sin asociacion activa
+              Sin asociación activa
             </Text>
             <Text style={[styles.emptyMsg, { color: colors.textSecondary }]}>
-              Selecciona una asociacion desde Inicio para ver la trazabilidad.
+              Selecciona una asociación desde Inicio para ver la trazabilidad.
             </Text>
           </View>
         </ScrollView>

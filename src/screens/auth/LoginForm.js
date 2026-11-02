@@ -30,10 +30,10 @@ export default function LoginForm({
       <PasswordField
         ref={passwordRef}
         palette={palette}
-        label="Contrasena"
+        label="Contraseña"
         value={form.password}
         onChangeText={(value) => onChange({ ...form, password: value })}
-        placeholder="Minimo 6 caracteres"
+        placeholder="Mínimo 6 caracteres"
         visible={showPassword}
         onToggleVisible={() => setShowPassword((current) => !current)}
         returnKeyType="done"

@@ -190,7 +190,7 @@ export default function PropietariosScreen({
         <ScrollView contentContainerStyle={styles.container}>
           <WorkshopScreenHeader
             onBack={onBack}
-            section="Recepcion"
+            section="Propietarios"
             title="Propietarios"
             subtitle="Directorio operativo de propietarios de la asociación activa."
           />
@@ -298,7 +298,7 @@ export default function PropietariosScreen({
           <View style={styles.listHeader}>
             <WorkshopScreenHeader
               onBack={onBack}
-              section="Recepcion"
+              section="Propietarios"
               title={isOwnerSelfService ? "Mis datos" : "Propietarios"}
               subtitle={
                 isOwnerSelfService

@@ -20,14 +20,14 @@ const ADMIN_ITEMS = [
     title: "Datos de la asociación",
     subtitle: "Identidad, logo, contacto y datos fiscales de la asociación.",
     icon: "business-outline",
-    eyebrow: "Administracion",
+    eyebrow: "Administración",
   },
   {
     key: "team",
     title: "Miembros e invitaciones",
     subtitle: "Invitaciones, roles, estados y control de accesos.",
     icon: "people-outline",
-    eyebrow: "Administracion",
+    eyebrow: "Administración",
   },
 ];
 
@@ -63,10 +63,10 @@ export default function WorkshopMoreScreen({
       >
         <WorkshopScreenHeader
           onBack={onBack}
-          section="Configuracion"
+          section="Configuración"
           badgeIcon="settings-outline"
           subtitle="Agrupa la administración de la asociación y las preferencias de la app en una sola vista ordenada."
-          title="Mas opciones"
+          title="Más opciones"
         />
 
         <AssociationHeroCard
@@ -92,7 +92,7 @@ export default function WorkshopMoreScreen({
 
         {visibleAdminItems.length ? (
           <SectionCard
-            title="Administracion"
+            title="Administración"
             subtitle="Configuración de la asociación, miembros e invitaciones."
           >
             <View style={styles.listWrap}>
@@ -114,8 +114,8 @@ export default function WorkshopMoreScreen({
         ) : null}
 
         <SectionCard
-          title="Aplicacion"
-          subtitle="Preferencias visuales y acciones de sesion para este dispositivo."
+          title="Aplicación"
+          subtitle="Preferencias visuales y acciones de sesión para este dispositivo."
         >
           <AppSettingsList
             themeLabel={themeLabel}

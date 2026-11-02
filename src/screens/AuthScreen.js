@@ -24,7 +24,7 @@ import { buildAuthPalette } from "./auth/palette";
 import RegisterForm from "./auth/RegisterForm";
 
 const MODES = { login: "login", register: "register" };
-const AUTH_ERROR_FALLBACK = "Error de autenticacion. Intenta de nuevo.";
+const AUTH_ERROR_FALLBACK = "Error de autenticación. Intenta de nuevo.";
 
 export default function AuthScreen({ onNavigate }) {
   const { authBusy, signIn, signUp } = useAuth();
@@ -159,7 +159,7 @@ export default function AuthScreen({ onNavigate }) {
                   <Text
                     style={[styles.linkButtonText, { color: palette.info }]}
                   >
-                    Recuperar contrasena
+                    Recuperar contraseña
                   </Text>
                 </Pressable>
               </View>
@@ -167,8 +167,8 @@ export default function AuthScreen({ onNavigate }) {
 
             <Text style={[styles.securityHint, { color: palette.muted }]}>
               {isRegister
-                ? "Si tu correo tiene una invitacion pendiente, la app la detectara despues del login para que aceptes el acceso desde tu estado de cuenta."
-                : "Al continuar, tus datos locales se vinculan con tu espacio seguro en la nube."}
+                ? "Si tu correo tiene una invitación pendiente, la app la detectará al iniciar sesión y podrás aceptarla desde tu estado de cuenta."
+                : "Tu sesión se mantiene en este dispositivo hasta que decidas cerrarla."}
             </Text>
           </View>
         </ScrollView>

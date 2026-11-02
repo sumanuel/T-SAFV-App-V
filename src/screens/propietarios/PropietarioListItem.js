@@ -31,7 +31,7 @@ export default function PropietarioListItem({
       <View style={styles.ownerCardHeader}>
         <View style={styles.itemInfo}>
           <Text style={[styles.ownerEyebrow, { color: colors.primary }]}>
-            Recepción
+            Propietario
           </Text>
           <Text style={[styles.itemName, { color: colors.text }]}>
             {getFullName(propietario) || "Sin nombre"}

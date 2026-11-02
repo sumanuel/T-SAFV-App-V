@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { borderRadius, rf, s, vs } from "../../utils/responsive";
 
 const OPTIONS = [
-  { mode: "login", label: "Iniciar sesion" },
+  { mode: "login", label: "Iniciar sesión" },
   { mode: "register", label: "Registrarme" },
 ];
 

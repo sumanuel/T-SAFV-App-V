@@ -31,7 +31,7 @@ export default function NoAssociationCard({
         color={colors.textTertiary}
       />
       <Text style={[styles.noAssocTitle, { color: colors.text }]}>
-        Sin asociacion registrada
+        Sin asociación registrada
       </Text>
       <Text style={[styles.noAssocMsg, { color: colors.textSecondary }]}>
         {accessMessage ||

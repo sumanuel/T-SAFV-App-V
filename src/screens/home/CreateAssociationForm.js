@@ -13,7 +13,7 @@ const FIELDS = [
   {
     key: "nombre",
     label: "Nombre *",
-    placeholder: "Nombre de la asociacion",
+    placeholder: "Nombre de la asociación",
     autoCapitalize: "words",
   },
   {
@@ -76,7 +76,7 @@ export default function CreateAssociationForm({
       ]}
     >
       <Text style={[styles.formTitle, { color: colors.text }]}>
-        Nueva asociacion
+        Nueva asociación
       </Text>
       {FIELDS.map((field) => (
         <View key={field.key} style={styles.fieldWrap}>

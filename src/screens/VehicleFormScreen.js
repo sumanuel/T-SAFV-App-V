@@ -101,7 +101,7 @@ export default function VehicleFormScreen({
     } catch (error) {
       Alert.alert(
         isEditing ? "Error al actualizar" : "Error al crear",
-        error?.message || "No se pudo completar la operacion.",
+        error?.message || "No se pudo completar la operación.",
       );
     } finally {
       setSubmitting(false);
@@ -162,7 +162,7 @@ export default function VehicleFormScreen({
             subtitle={
               activeAssociation
                 ? activeAssociation.nombre
-                : "Sin asociacion activa"
+                : "Sin asociación activa"
             }
           />
 

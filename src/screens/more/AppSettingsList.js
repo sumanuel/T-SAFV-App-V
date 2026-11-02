@@ -79,10 +79,10 @@ export default function AppSettingsList({
       >
         <View style={styles.actionCopy}>
           <Text style={[styles.actionLabel, { color: colors.danger }]}>
-            Cerrar sesion
+            Cerrar sesión
           </Text>
           <Text style={[styles.actionMeta, { color: colors.textSecondary }]}>
-            Finaliza la sesion del usuario actual en este equipo.
+            Finaliza la sesión del usuario actual en este equipo.
           </Text>
         </View>
         <Ionicons color={colors.danger} name="log-out-outline" size={rf(18)} />

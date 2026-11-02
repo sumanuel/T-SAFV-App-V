@@ -340,7 +340,7 @@ export function AuthProvider({ children }) {
   signOutUserRef.current = signOutUser;
 
   const activateInvitation = async () => {
-    throw new Error("Activacion por invitacion no disponible en esta version.");
+    throw new Error("Activación por invitación no disponible en esta versión.");
   };
 
   const acceptPendingInvitation = async () => {

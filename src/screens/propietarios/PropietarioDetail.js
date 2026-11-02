@@ -37,7 +37,7 @@ export default function PropietarioDetail({
         <View style={styles.detailCardHeader}>
           <View style={styles.detailCardHeaderCopy}>
             <Text style={[styles.detailEyebrow, { color: colors.primary }]}>
-              Fiscalización
+              Ficha
             </Text>
             <Text style={[styles.detailTitle, { color: colors.text }]}>
               Resumen del propietario

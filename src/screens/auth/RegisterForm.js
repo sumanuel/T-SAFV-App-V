@@ -31,10 +31,10 @@ export default function RegisterForm({
       <TextField
         ref={phoneRef}
         palette={palette}
-        label="Telefono"
+        label="Teléfono"
         value={form.phone}
         onChangeText={(value) => onChange({ ...form, phone: value })}
-        placeholder="Numero de contacto"
+        placeholder="Número de contacto"
         keyboardType="phone-pad"
         returnKeyType="next"
         onFocus={() => onFocusScroll(vs(210))}
@@ -57,10 +57,10 @@ export default function RegisterForm({
       <PasswordField
         ref={passwordRef}
         palette={palette}
-        label="Contrasena"
+        label="Contraseña"
         value={form.password}
         onChangeText={(value) => onChange({ ...form, password: value })}
-        placeholder="Minimo 6 caracteres"
+        placeholder="Mínimo 6 caracteres"
         visible={showPassword}
         onToggleVisible={() => setShowPassword((current) => !current)}
         returnKeyType="next"
@@ -70,10 +70,10 @@ export default function RegisterForm({
       <PasswordField
         ref={confirmPasswordRef}
         palette={palette}
-        label="Confirmar contrasena"
+        label="Confirmar contraseña"
         value={form.confirmPassword}
         onChangeText={(value) => onChange({ ...form, confirmPassword: value })}
-        placeholder="Repite la contrasena"
+        placeholder="Repite la contraseña"
         visible={showConfirmPassword}
         onToggleVisible={() => setShowConfirmPassword((current) => !current)}
         returnKeyType="done"

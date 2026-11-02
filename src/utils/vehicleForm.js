@@ -41,7 +41,7 @@ export function validateVehicleSubmission({
   if (!draft.placa.trim() || !draft.numero_unidad.trim()) {
     return {
       title: "Datos incompletos",
-      message: "Placa y numero de unidad son obligatorios.",
+      message: "Placa y número de unidad son obligatorios.",
     };
   }
   if (!propietarioId) {
@@ -52,8 +52,8 @@ export function validateVehicleSubmission({
   }
   if (!asociacionId) {
     return {
-      title: "Sin asociacion",
-      message: "Selecciona una asociacion activa.",
+      title: "Sin asociación",
+      message: "Selecciona una asociación activa.",
     };
   }
   return null;

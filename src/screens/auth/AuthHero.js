@@ -9,7 +9,7 @@ const HEADLINES = {
     title: "T-SAFV",
     subtitle:
       "Inicia sesión para cargar tu espacio de trabajo y sincronizar tus datos de asociación.",
-    pills: ["Seguridad", "JWT", "Tu sistema"],
+    pills: ["Sincronizado", "Protegido", "Tus unidades"],
     icons: [
       "cloud-done-outline",
       "shield-checkmark-outline",

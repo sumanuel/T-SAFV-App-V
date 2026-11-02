@@ -20,10 +20,10 @@ const statusContent = {
     title: "Perfil no disponible",
     description:
       "La cuenta existe en autenticación, pero no tiene un perfil operativo dentro de una asociación.",
-    label: "Requiere revision",
+    label: "Requiere revisión",
   },
   [USER_STATUSES.PENDING_APPROVAL]: {
-    title: "Cuenta en revision",
+    title: "Cuenta en revisión",
     description:
       "Tu acceso ya fue creado, pero aún falta la aprobación interna de la asociación para habilitar la operación.",
     label: "Pendiente",
@@ -37,7 +37,7 @@ const statusContent = {
   [USER_STATUSES.DISABLED]: {
     title: "Cuenta deshabilitada",
     description:
-      "El acceso fue deshabilitado y no puede operar dentro de la aplicacion.",
+      "El acceso fue deshabilitado y no puede operar dentro de la aplicación.",
     label: "Bloqueada",
   },
 };
@@ -162,7 +162,7 @@ export default function AccessStatusScreen({
               <Text
                 style={[styles.invitationKicker, { color: colors.primary }]}
               >
-                Invitacion detectada
+                Invitación detectada
               </Text>
               <Text style={[styles.invitationTitle, { color: colors.text }]}>
                 Ya puedes unirte a la asociación
@@ -237,7 +237,7 @@ export default function AccessStatusScreen({
 
               <View style={styles.formGroup}>
                 <Text style={[styles.fieldLabel, { color: colors.text }]}>
-                  Telefono
+                  Teléfono
                 </Text>
                 <TextInput
                   keyboardType="phone-pad"
@@ -263,7 +263,7 @@ export default function AccessStatusScreen({
 
               <View style={styles.formGroup}>
                 <Text style={[styles.fieldLabel, { color: colors.text }]}>
-                  Codigo visible
+                  Código visible
                 </Text>
                 <TextInput
                   autoCapitalize="characters"
@@ -295,7 +295,7 @@ export default function AccessStatusScreen({
                   <ActivityIndicator color={colors.white} />
                 ) : (
                   <Text style={[styles.buttonText, { color: colors.white }]}>
-                    Aceptar invitacion
+                    Aceptar invitación
                   </Text>
                 )}
               </Pressable>
@@ -307,7 +307,7 @@ export default function AccessStatusScreen({
             style={[styles.button, { backgroundColor: colors.primary }]}
           >
             <Text style={[styles.buttonText, { color: colors.white }]}>
-              Cerrar sesion
+              Cerrar sesión
             </Text>
           </Pressable>
         </LinearGradient>

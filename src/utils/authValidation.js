@@ -2,7 +2,7 @@
 
 export function validateLoginForm(form) {
   if (!form.email.trim() || !form.password.trim()) {
-    return "Debes completar correo y contrasena.";
+    return "Debes completar correo y contraseña.";
   }
   return null;
 }
@@ -17,7 +17,7 @@ export function validateRegisterForm(form) {
     return "Completa los datos obligatorios para crear la cuenta.";
   }
   if (form.password !== form.confirmPassword) {
-    return "La confirmacion de contrasena no coincide.";
+    return "La confirmación de contraseña no coincide.";
   }
   return null;
 }

@@ -85,7 +85,7 @@ describe("validateVehicleSubmission", () => {
     ).toBe("Sin propietario");
     expect(
       validateVehicleSubmission({ ...ok, asociacionId: undefined })?.title,
-    ).toBe("Sin asociacion");
+    ).toBe("Sin asociación");
   });
 });
 

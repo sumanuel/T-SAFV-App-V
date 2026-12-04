@@ -303,7 +303,7 @@ export default function PropietariosScreen({
               subtitle={
                 isOwnerSelfService
                   ? "Solo verás la ficha vinculada a tu usuario y las unidades asociadas a tu perfil."
-                  : "Lista operativa más limpia, con unidades asociadas visibles por propietario."
+                  : "Propietarios de la asociación y sus unidades."
               }
             />
 
@@ -395,7 +395,8 @@ const styles = StyleSheet.create({
   container: {
     padding: spacing.md,
     gap: spacing.md,
-    paddingBottom: spacing.xxl * 2,
+    // Deja libre el boton flotante.
+    paddingBottom: spacing.xl * 2 + rf(52),
   },
   listHeader: { gap: spacing.md },
   controlsPanel: {

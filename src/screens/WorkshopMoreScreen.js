@@ -42,8 +42,7 @@ export default function WorkshopMoreScreen({
   themeLabel,
 }) {
   const { colors } = useTheme();
-  const { activeAssociation, activeAssociationId, associations, userProfile } =
-    useAuth();
+  const { activeAssociation, associations, userProfile } = useAuth();
   const biometric = useBiometricLock();
   const appVersion = Constants?.expoConfig?.version || "-";
   const visibleAdminItems = getVisibleAdminItems(
@@ -65,7 +64,7 @@ export default function WorkshopMoreScreen({
           onBack={onBack}
           section="Configuración"
           badgeIcon="settings-outline"
-          subtitle="Agrupa la administración de la asociación y las preferencias de la app en una sola vista ordenada."
+          subtitle="Incidencias, administración y ajustes de la app."
           title="Más opciones"
         />
 
@@ -73,7 +72,6 @@ export default function WorkshopMoreScreen({
           associationName={activeAssociation?.nombre}
           userProfile={userProfile}
           associationCount={associations.length}
-          hasActiveAssociation={Boolean(activeAssociationId)}
         />
 
         {onOpenIncidencias ? (
@@ -115,7 +113,7 @@ export default function WorkshopMoreScreen({
 
         <SectionCard
           title="Aplicación"
-          subtitle="Preferencias visuales y acciones de sesión para este dispositivo."
+          subtitle="Apariencia, seguridad y sesión en este dispositivo."
         >
           <AppSettingsList
             themeLabel={themeLabel}
@@ -128,7 +126,7 @@ export default function WorkshopMoreScreen({
 
         <SectionCard
           title="Acerca de"
-          subtitle="Identidad visual y versión actual del centro operativo de la asociación."
+          subtitle="Información de la aplicación instalada."
         >
           <AboutCard appVersion={appVersion} />
         </SectionCard>

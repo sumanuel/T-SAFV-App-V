@@ -3,6 +3,7 @@ import {
   extractFiscalOptions,
   filterTraza,
   formatDateTime,
+  formatDisplayDate,
   formatInputDate,
   sumPassengers,
 } from "../../src/utils/traza";
@@ -37,6 +38,17 @@ const items = [
 ];
 
 describe("formatInputDate / formatDateTime", () => {
+  it("muestra las fechas como DD/MM/AAAA", () => {
+    expect(formatDisplayDate("2026-03-05")).toBe("05/03/2026");
+    expect(formatDisplayDate("")).toBe("");
+    expect(formatDateTime(new Date(2026, 2, 5, 0, 7))).toBe(
+      "05/03/2026, 12:07 a. m.",
+    );
+    expect(formatDateTime(new Date(2026, 11, 31, 15, 30))).toBe(
+      "31/12/2026, 3:30 p. m.",
+    );
+  });
+
   it("formatea AAAA-MM-DD con ceros", () => {
     expect(formatInputDate(new Date(2026, 0, 5))).toBe("2026-01-05");
     expect(formatInputDate(new Date(2026, 11, 31))).toBe("2026-12-31");

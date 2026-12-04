@@ -12,6 +12,13 @@ const ROLE_LABELS = {
   FISCAL: "Fiscal",
 };
 
+// Estado de invitacion tal como se muestra en fichas y listados.
+export function getInvitationStatusLabel(status) {
+  if (status === "ACEPTADA") return "Aceptada";
+  if (status === "INVITACION_ENVIADA") return "Enviada";
+  return "Pendiente";
+}
+
 export function getRoleFilterLabel(role) {
   return FILTER_LABELS[role] || "Admin";
 }

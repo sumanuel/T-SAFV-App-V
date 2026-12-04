@@ -5,11 +5,21 @@ export function formatInputDate(value = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+// "AAAA-MM-DD" (valor de los filtros y de la API) como "DD/MM/AAAA". No pasa
+// por Date para que la zona horaria no cambie el dia.
+export function formatDisplayDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value || "");
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : "";
+}
+
 export function formatDateTime(value) {
   if (!value) return "Sin fecha";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Sin fecha";
-  return date.toLocaleString("es-VE");
+  const hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const period = hours < 12 ? "a. m." : "p. m.";
+  return `${formatDisplayDate(formatInputDate(date))}, ${hours % 12 || 12}:${minutes} ${period}`;
 }
 
 // Filtros locales de la traza: fiscal, unidad y texto libre (placa, numero,

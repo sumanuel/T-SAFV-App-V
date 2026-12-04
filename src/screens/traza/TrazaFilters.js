@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
-import { formatInputDate } from "../../utils/traza";
+import { formatDisplayDate, formatInputDate } from "../../utils/traza";
 import { borderRadius, rf, spacing } from "../../utils/responsive";
 
 function DateField({ label, value, onPress }) {
@@ -37,7 +37,7 @@ function DateField({ label, value, onPress }) {
             { color: value ? colors.text : colors.textTertiary },
           ]}
         >
-          {value || "AAAA-MM-DD"}
+          {formatDisplayDate(value) || "DD/MM/AAAA"}
         </Text>
         <Ionicons
           name="calendar-outline"

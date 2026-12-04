@@ -184,6 +184,8 @@ export default function VehicleFormScreen({
                 draft={draft}
                 onChange={handleChange}
                 onFocusScroll={scrollToY}
+                // Una fecha ya guardada se puede cambiar, pero no quitar.
+                canClearDate={!initialVehicle?.fecha_emision}
               />
             );
           })}

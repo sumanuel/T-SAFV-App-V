@@ -22,6 +22,7 @@ import {
   buildTrazaCsv,
   extractFiscalOptions,
   filterTraza,
+  formatDisplayDate,
   formatInputDate,
   sumPassengers,
 } from "../utils/traza";
@@ -75,7 +76,7 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
   const exportTraza = async () => {
     if (!filtered.length) return;
     await Share.share({
-      title: "Exportacion de trazas",
+      title: "Exportación de trazas",
       message: buildTrazaCsv(filtered),
     });
   };
@@ -212,8 +213,8 @@ export default function TrazaScreen({ initialUnit, onBack, currentRole }) {
               <Text style={[styles.emptyMsg, { color: colors.textSecondary }]}>
                 {startDate && endDate
                   ? startDate === endDate
-                    ? `No hay registros el ${startDate}. Cambia las fechas para ver otros días.`
-                    : `No hay registros entre ${startDate} y ${endDate}, o no coinciden con la búsqueda.`
+                    ? `No hay registros el ${formatDisplayDate(startDate)}. Cambia las fechas para ver otros días.`
+                    : `No hay registros entre ${formatDisplayDate(startDate)} y ${formatDisplayDate(endDate)}, o no coinciden con la búsqueda.`
                   : "No hay trazas que coincidan con los filtros aplicados."}
               </Text>
             </View>

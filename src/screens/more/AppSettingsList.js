@@ -25,10 +25,10 @@ export default function AppSettingsList({
       <Pressable onPress={onOpenOnboarding} style={rowStyle}>
         <View style={styles.actionCopy}>
           <Text style={[styles.actionLabel, { color: colors.text }]}>
-            Ver onboarding
+            Ver introducción
           </Text>
           <Text style={[styles.actionMeta, { color: colors.textSecondary }]}>
-            Recorre otra vez la introduccion operativa de la app.
+            Vuelve a ver la presentación de la app.
           </Text>
         </View>
         <Ionicons

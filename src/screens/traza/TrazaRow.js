@@ -1,5 +1,6 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
+import { getUnitLabel } from "../../utils/incidencias";
 import { formatDateTime } from "../../utils/traza";
 import { borderRadius, rf, spacing } from "../../utils/responsive";
 
@@ -26,7 +27,7 @@ export default function TrazaRow({ item, photoSource, onOpenPhoto }) {
           ]}
         >
           <Text style={[styles.unitText, { color: colors.primary }]}>
-            {item.numero_unidad || item.placa || "—"}
+            {getUnitLabel(item)}
           </Text>
         </View>
         <Text style={[styles.traceDate, { color: colors.textTertiary }]}>

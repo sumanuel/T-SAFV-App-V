@@ -8,48 +8,48 @@ export const VEHICLE_SECTIONS = [
       {
         key: "placa",
         label: "Placa *",
-        placeholder: "ABC-123",
+        placeholder: "Ej. ABC-123",
         autoCapitalize: "characters",
         scrollY: 280,
       },
       {
         key: "numero_unidad",
         label: "Número de unidad *",
-        placeholder: "001",
+        placeholder: "Ej. 001",
         scrollY: 340,
       },
       {
         key: "numero_puestos",
         label: "N° puestos / asientos",
-        placeholder: "0",
+        placeholder: "Ej. 30",
         keyboardType: "numeric",
         scrollY: 400,
       },
       {
         key: "marca",
         label: "Marca",
-        placeholder: "Toyota",
+        placeholder: "Ej. Toyota",
         autoCapitalize: "words",
         scrollY: 460,
       },
       {
         key: "modelo",
         label: "Modelo",
-        placeholder: "Corolla",
+        placeholder: "Ej. Corolla",
         autoCapitalize: "words",
         scrollY: 520,
       },
       {
         key: "ano",
         label: "Año",
-        placeholder: "2020",
+        placeholder: "Ej. 2020",
         keyboardType: "numeric",
         scrollY: 580,
       },
       {
         key: "color",
         label: "Color",
-        placeholder: "Blanco",
+        placeholder: "Ej. Blanco",
         autoCapitalize: "words",
         scrollY: 640,
       },
@@ -61,34 +61,34 @@ export const VEHICLE_SECTIONS = [
       {
         key: "numero_cilindros",
         label: "N° cilindros",
-        placeholder: "4",
+        placeholder: "Ej. 4",
         keyboardType: "numeric",
         scrollY: 760,
       },
       {
         key: "peso",
         label: "Peso",
-        placeholder: "1200 kg",
+        placeholder: "Ej. 1200 kg",
         scrollY: 820,
       },
       {
         key: "serial_carroceria",
         label: "Serial de carrocería",
-        placeholder: "1HGCM826...",
+        placeholder: "Ej. 1HGCM826...",
         autoCapitalize: "characters",
         scrollY: 880,
       },
       {
         key: "serial_motor",
         label: "Serial de motor",
-        placeholder: "B20B...",
+        placeholder: "Ej. B20B...",
         autoCapitalize: "characters",
         scrollY: 940,
       },
       {
         key: "capacidad",
         label: "Capacidad",
-        placeholder: "Capacidad",
+        placeholder: "Ej. 30 pasajeros",
         scrollY: 1000,
       },
     ],
@@ -98,15 +98,15 @@ export const VEHICLE_SECTIONS = [
     fields: [
       {
         key: "fecha_emision",
-        label: "Fecha de emisión (AAAA-MM-DD)",
-        placeholder: "2024-01-15",
-        keyboardType: "numeric",
+        label: "Fecha de emisión",
+        placeholder: "Seleccionar fecha",
+        type: "date",
         scrollY: 1120,
       },
       {
         key: "numero_poliza_rcv",
         label: "N° póliza RCV",
-        placeholder: "RCV-000000",
+        placeholder: "Ej. RCV-000000",
         autoCapitalize: "characters",
         scrollY: 1180,
       },
@@ -121,7 +121,8 @@ export const VEHICLE_SECTIONS = [
   },
 ];
 
-export const VEHICLE_FIELD_COUNT = VEHICLE_SECTIONS.reduce(
-  (total, section) => total + section.fields.length,
-  0,
+export const VEHICLE_FIELDS = VEHICLE_SECTIONS.flatMap(
+  (section) => section.fields,
 );
+
+export const VEHICLE_FIELD_COUNT = VEHICLE_FIELDS.length;

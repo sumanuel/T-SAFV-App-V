@@ -7,7 +7,6 @@ export default function AssociationHeroCard({
   associationName,
   userProfile,
   associationCount,
-  hasActiveAssociation,
 }) {
   const { colors } = useTheme();
 
@@ -49,22 +48,6 @@ export default function AssociationHeroCard({
           </Text>
           <Text style={[styles.heroStatLabel, { color: colors.textSecondary }]}>
             {associationCount === 1 ? "Asociación" : "Asociaciones"}
-          </Text>
-        </View>
-        <View
-          style={[
-            styles.heroStat,
-            {
-              backgroundColor: colors.cardMuted,
-              borderColor: colors.border,
-            },
-          ]}
-        >
-          <Text style={[styles.heroStatValue, { color: colors.text }]}>
-            {hasActiveAssociation ? "Activa" : "Sin sesión"}
-          </Text>
-          <Text style={[styles.heroStatLabel, { color: colors.textSecondary }]}>
-            Contexto
           </Text>
         </View>
       </View>

@@ -22,6 +22,7 @@ import {
   markNotificationRead,
 } from "../services/notifications/notificationService";
 import { borderRadius, rf, spacing } from "../utils/responsive";
+import { formatDateTime } from "../utils/traza";
 
 function iconForType(tipo) {
   switch (tipo) {
@@ -35,12 +36,6 @@ function iconForType(tipo) {
     default:
       return "notifications-outline";
   }
-}
-
-function formatDateTime(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString("es-VE");
 }
 
 export default function NotificationsScreen({ onBack, onUnreadCountChange }) {
@@ -307,7 +302,7 @@ export default function NotificationsScreen({ onBack, onUnreadCountChange }) {
                   <Text
                     style={[styles.cardMeta, { color: colors.textTertiary }]}
                   >
-                    {formatDateTime(item.created_at)}
+                    {item.created_at ? formatDateTime(item.created_at) : ""}
                   </Text>
                 </View>
                 <Pressable

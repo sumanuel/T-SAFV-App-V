@@ -39,7 +39,7 @@ const slides = [
   {
     key: "team",
     eyebrow: "Equipo y control",
-    title: "Asignacion y responsabilidad visibles",
+    title: "Asignación y responsabilidad visibles",
     description:
       "Cada propietario y fiscal puede quedar identificado con responsabilidades claras y activación oficial por invitación.",
     icon: "people-outline",
@@ -250,7 +250,7 @@ export default function OnboardingScreen({ onComplete }) {
         ]}
       >
         <Text style={[styles.progressLabel, { color: palette.muted }]}>
-          Estado de introduccion
+          Estado de la introducción
         </Text>
         <Text style={[styles.progressValue, { color: palette.text }]}>
           {String(currentSlide + 1).padStart(2, "0")} /{" "}

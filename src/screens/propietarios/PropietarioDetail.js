@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
+import { getInvitationStatusLabel } from "../../utils/invitations";
 import { describeUnit, getFullName, getUserId } from "../../utils/propietarios";
 import { borderRadius, rf, spacing } from "../../utils/responsive";
 
@@ -22,6 +23,9 @@ export default function PropietarioDetail({
   onInvite,
 }) {
   const { colors } = useTheme();
+  const invitation = propietario.estado_invitacion;
+  const canInvite =
+    canManage && Boolean(propietario.email) && invitation !== "ACEPTADA";
 
   return (
     <>
@@ -71,42 +75,24 @@ export default function PropietarioDetail({
           </Text>
           <Text style={[styles.fieldValue, { color: colors.text }]}>
             <Text style={styles.fieldValueStrong}>Invitación:</Text>{" "}
-            {propietario.estado_invitacion || "PENDIENTE_INVITACION"}
+            {getInvitationStatusLabel(invitation)}
           </Text>
         </View>
 
-        <View style={styles.detailActionsRow}>
-          {canManage ? (
-            <Pressable
-              onPress={onAddUnit}
-              style={[styles.linkAction, { borderColor: colors.accent }]}
-            >
-              <Text style={[styles.linkActionText, { color: colors.accent }]}>
-                Asociar unidad
-              </Text>
-            </Pressable>
-          ) : null}
-          {canManage ? (
-            <Pressable
-              onPress={onDelete}
-              style={[styles.linkAction, { borderColor: colors.danger }]}
-            >
-              <Text style={[styles.linkActionText, { color: colors.danger }]}>
-                Eliminar propietario
-              </Text>
-            </Pressable>
-          ) : null}
-          {canManage && propietario.email ? (
+        {canInvite ? (
+          <View style={styles.detailActionsRow}>
             <Pressable
               onPress={onInvite}
               style={[styles.linkAction, { borderColor: colors.primary }]}
             >
               <Text style={[styles.linkActionText, { color: colors.primary }]}>
-                Invitar
+                {invitation === "INVITACION_ENVIADA"
+                  ? "Ver invitación"
+                  : "Invitar"}
               </Text>
             </Pressable>
-          ) : null}
-        </View>
+          </View>
+        ) : null}
       </View>
 
       <View style={styles.sectionRow}>
@@ -191,6 +177,18 @@ export default function PropietarioDetail({
           </Text>
         </View>
       )}
+
+      {canManage ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={onDelete}
+          style={styles.deleteAction}
+        >
+          <Text style={[styles.deleteText, { color: colors.danger }]}>
+            Eliminar propietario
+          </Text>
+        </Pressable>
+      ) : null}
     </>
   );
 }
@@ -241,6 +239,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
+  deleteAction: { alignSelf: "center", padding: spacing.md },
+  deleteText: { fontSize: rf(13), fontWeight: "700" },
   linkActionText: { fontSize: rf(14), fontWeight: "800" },
   sectionRow: {
     flexDirection: "row",

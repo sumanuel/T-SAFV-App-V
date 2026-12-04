@@ -15,6 +15,7 @@ import WorkshopScreenHeader from "../components/common/WorkshopScreenHeader";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { listFiscales } from "../services/fiscales/fiscalService";
+import { getInvitationStatusLabel } from "../utils/invitations";
 import { borderRadius, rf, spacing } from "../utils/responsive";
 
 function getEntityId(entity) {
@@ -194,7 +195,7 @@ export default function FiscalesScreen({
                     <Text
                       style={[styles.itemPhone, { color: colors.textTertiary }]}
                     >
-                      {f.telefono}
+                      Teléfono: {f.telefono}
                     </Text>
                   ) : null}
                   {f.punto_control ? (
@@ -210,7 +211,7 @@ export default function FiscalesScreen({
                   <Text
                     style={[styles.itemPhone, { color: colors.textSecondary }]}
                   >
-                    Invitación: {f.estado_invitacion || "PENDIENTE_INVITACION"}
+                    Invitación: {getInvitationStatusLabel(f.estado_invitacion)}
                   </Text>
                 </View>
                 <View style={styles.cardActions}>
@@ -227,8 +228,11 @@ export default function FiscalesScreen({
                       FISCAL
                     </Text>
                   </View>
-                  {canManageFiscales && f.email ? (
+                  {canManageFiscales &&
+                  f.email &&
+                  f.estado_invitacion !== "ACEPTADA" ? (
                     <Pressable
+                      accessibilityRole="button"
                       onPress={() =>
                         onOpenInvitationCenter?.(
                           "FISCAL",
@@ -248,6 +252,11 @@ export default function FiscalesScreen({
                         size={rf(16)}
                         color={colors.primary}
                       />
+                      <Text
+                        style={[styles.inviteText, { color: colors.primary }]}
+                      >
+                        Invitar
+                      </Text>
                     </Pressable>
                   ) : null}
                 </View>
@@ -300,7 +309,8 @@ const styles = StyleSheet.create({
   container: {
     padding: spacing.md,
     gap: spacing.md,
-    paddingBottom: spacing.xxl * 2,
+    // Deja libre el boton flotante.
+    paddingBottom: spacing.xl * 2 + rf(52),
   },
   controlsPanel: {
     borderWidth: 1,
@@ -341,8 +351,11 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs / 2,
   },
   cardActions: { alignItems: "flex-end", gap: spacing.sm },
+  inviteText: { fontSize: rf(12), fontWeight: "800" },
   inviteInline: {
-    width: rf(36),
+    flexDirection: "row",
+    gap: spacing.xs,
+    paddingHorizontal: spacing.sm,
     height: rf(36),
     borderWidth: 1,
     borderRadius: borderRadius.lg,

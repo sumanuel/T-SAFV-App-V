@@ -40,7 +40,7 @@ export function getAdminActionState(itemKey, profile, association) {
   return canManageInvitations(profile)
     ? {
         iconColor: "accent",
-        stateLabel: "Gestion activa",
+        stateLabel: "Gestión activa",
         stateTone: "accent",
       }
     : {

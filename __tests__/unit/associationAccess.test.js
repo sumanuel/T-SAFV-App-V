@@ -72,7 +72,7 @@ describe("getAdminActionState", () => {
 
   it("miembros e invitaciones: gestion activa o vista limitada", () => {
     expect(getAdminActionState("team", admin, association).stateLabel).toBe(
-      "Gestion activa",
+      "Gestión activa",
     );
     expect(getAdminActionState("team", owner, association).stateLabel).toBe(
       "Vista limitada",

@@ -36,26 +36,12 @@ export default function AboutCard({ appVersion }) {
           T-SAFV
         </Text>
         <Text style={[styles.aboutTitle, { color: colors.text }]}>
-          Centro operativo de la asociación
+          Control de fiscalización
         </Text>
         <Text
           style={[styles.aboutDescription, { color: colors.textSecondary }]}
         >
-          Version {appVersion}
-        </Text>
-      </View>
-
-      <View
-        style={[
-          styles.versionBadge,
-          {
-            backgroundColor: colors.cardBackground,
-            borderColor: colors.border,
-          },
-        ]}
-      >
-        <Text style={[styles.versionBadgeText, { color: colors.text }]}>
-          v{appVersion}
+          Versión {appVersion}
         </Text>
       </View>
     </View>
@@ -103,15 +89,5 @@ const styles = StyleSheet.create({
     fontSize: rf(12),
     lineHeight: rf(18),
     fontWeight: "600",
-  },
-  versionBadge: {
-    borderWidth: 1,
-    borderRadius: borderRadius.pill,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-  },
-  versionBadgeText: {
-    fontSize: rf(11),
-    fontWeight: "800",
   },
 });

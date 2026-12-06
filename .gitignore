@@ -55,3 +55,7 @@ coverage/
 
 # Salida de `expo export` (validacion local)
 .expo-export-check/
+
+# Carpetas nativas generadas por "expo run" (el proyecto usa prebuild de Expo)
+/android/
+/ios/

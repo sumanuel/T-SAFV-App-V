@@ -14,6 +14,7 @@ import { USER_STATUSES } from "../constants/accessControl";
 import { useTheme } from "../context/ThemeContext";
 import { borderRadius, rf, spacing } from "../utils/responsive";
 import { logger } from "../utils/logger";
+import { confirmSignOut } from "../utils/confirmSignOut";
 
 const statusContent = {
   missing: {
@@ -303,7 +304,7 @@ export default function AccessStatusScreen({
           ) : null}
 
           <Pressable
-            onPress={onSignOut}
+            onPress={() => confirmSignOut(onSignOut)}
             style={[styles.button, { backgroundColor: colors.primary }]}
           >
             <Text style={[styles.buttonText, { color: colors.white }]}>

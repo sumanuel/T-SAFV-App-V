@@ -55,6 +55,19 @@ describe("sdk: peticiones autenticadas", () => {
     expect(res.status).toBe(0);
     expect(notifySessionExpired).not.toHaveBeenCalled();
   });
+
+  it("un 200 que no es JSON (portal de la red, otro servidor) es status 0", async () => {
+    global.fetch.mockResolvedValue({
+      status: 200,
+      json: async () => {
+        throw new SyntaxError("Unexpected token <");
+      },
+    });
+
+    await expect(
+      sdk.createFiscalRecord("tok", { unidad_id: 1 }),
+    ).resolves.toEqual({ status: 0, data: null });
+  });
 });
 
 describe("sdk: timeout", () => {

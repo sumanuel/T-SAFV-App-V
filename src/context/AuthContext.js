@@ -24,6 +24,11 @@ import {
   apiRegisterPushToken,
 } from "../services/auth/authService";
 import { getMyAssociations } from "../services/associations/associationService";
+import {
+  clearCachedAssociations,
+  loadCachedAssociations,
+  saveCachedAssociations,
+} from "../services/associations/associationCache";
 import { setSessionExpiredHandler } from "../services/auth/sessionExpiry";
 import {
   resetSessionRefresh,
@@ -40,6 +45,10 @@ import {
 import { registerForPushNotificationsAsync } from "../services/notifications/pushNotificationService";
 import { clearUnitsCache } from "../services/vehicles/vehicleService";
 import { logger } from "../utils/logger";
+import {
+  getProfileForAssociation,
+  toAppRole,
+} from "../utils/associationAccess";
 
 const AuthContext = createContext();
 
@@ -47,11 +56,6 @@ const AUTH_USER_KEY = "@auth_user";
 const ACTIVE_ASSOC_KEY = "@active_association_id";
 
 function mapApiUserToProfile(user) {
-  const rawRol = String(user.rol || "ADMIN").toLowerCase();
-  let role = "administrator";
-  if (rawRol === "owner" || rawRol === "propietario") role = "owner";
-  else if (rawRol === "fiscal") role = "fiscal";
-
   const fullName = [user.nombre, user.apellido]
     .filter(Boolean)
     .join(" ")
@@ -62,7 +66,7 @@ function mapApiUserToProfile(user) {
     fullName,
     email: user.email || "",
     phone: user.telefono || "",
-    role,
+    role: toAppRole(user.rol),
     associationCreationAccess: user.association_creation_access || null,
     status: "active",
     createdAt: new Date(),
@@ -89,45 +93,64 @@ export function AuthProvider({ children }) {
     [associations, activeAssociationId],
   );
 
-  const loadAssociations = useCallback(async (authToken) => {
-    if (!authToken) return;
-    try {
-      const [data, access, invitations] = await Promise.all([
-        getMyAssociations(authToken),
-        apiGetAssociationCreationAccess(),
-        apiGetMyInvitations(),
-      ]);
-      setAssociationsLoadError(false);
-      const hasAssociations = Boolean(data && data.length > 0);
-      const hasPendingInvitation = Boolean(
-        invitations && invitations.length > 0,
-      );
-      setAssociations(data || []);
-      setPendingInvitation((invitations || [])[0] || null);
-      setUserProfile((current) =>
-        current
-          ? {
-              ...current,
-              associationCreationAccess: access || null,
-              // Sin asociaciones activas pero con invitacion pendiente: mostrar
-              // AccessStatusScreen para que el usuario la vea y pueda aceptarla.
-              status:
-                !hasAssociations && hasPendingInvitation ? "missing" : "active",
-            }
-          : current,
-      );
-      if (data && data.length > 0) {
-        const savedId = await AsyncStorage.getItem(ACTIVE_ASSOC_KEY);
-        const match = data.find((a) => String(a.id) === String(savedId));
-        setActiveAssociationIdState(match ? match.id : data[0].id);
-      } else {
-        setActiveAssociationIdState(null);
-      }
-    } catch (error) {
-      logger.error("Error loading associations:", error);
-      setAssociationsLoadError(true);
-    }
+  // Perfil que ven las pantallas: con el rol de la asociacion activa.
+  const profile = useMemo(
+    () => getProfileForAssociation(userProfile, activeAssociation),
+    [userProfile, activeAssociation],
+  );
+
+  // Cambia al cerrar sesion: una carga que responda despues se descarta.
+  const sessionRef = useRef(0);
+
+  const applyAssociations = useCallback((list, savedId) => {
+    const match = list.find((a) => String(a.id) === String(savedId));
+    setAssociations(list);
+    setActiveAssociationIdState((match || list[0])?.id ?? null);
   }, []);
+
+  const loadAssociations = useCallback(
+    async (authToken, userId) => {
+      if (!authToken) return;
+      const session = sessionRef.current;
+      try {
+        const [data, access, invitations] = await Promise.all([
+          getMyAssociations(authToken),
+          apiGetAssociationCreationAccess(),
+          apiGetMyInvitations(),
+        ]);
+        const savedId = await AsyncStorage.getItem(ACTIVE_ASSOC_KEY);
+        if (session !== sessionRef.current) return;
+        saveCachedAssociations(userId, data);
+        setAssociationsLoadError(false);
+        const hasAssociations = Boolean(data && data.length > 0);
+        const hasPendingInvitation = Boolean(
+          invitations && invitations.length > 0,
+        );
+        setPendingInvitation((invitations || [])[0] || null);
+        setUserProfile((current) =>
+          current
+            ? {
+                ...current,
+                associationCreationAccess: access || null,
+                // Sin asociaciones activas pero con invitacion pendiente: mostrar
+                // AccessStatusScreen para que el usuario la vea y pueda aceptarla.
+                status:
+                  !hasAssociations && hasPendingInvitation
+                    ? "missing"
+                    : "active",
+              }
+            : current,
+        );
+        applyAssociations(data || [], savedId);
+      } catch (error) {
+        if (session !== sessionRef.current) return;
+        // Lo que ya este en pantalla (p. ej. la copia guardada) se conserva.
+        logger.error("Error loading associations:", error);
+        setAssociationsLoadError(true);
+      }
+    },
+    [applyAssociations],
+  );
 
   // Registra el push token del dispositivo en el backend (silencioso: no debe
   // bloquear ni romper el flujo de login si falla o el usuario no dio permiso).
@@ -156,8 +179,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const refreshAssociations = useCallback(async () => {
-    if (token) await loadAssociations(token);
-  }, [token, loadAssociations]);
+    if (token) await loadAssociations(token, authUser?.id);
+  }, [token, authUser?.id, loadAssociations]);
 
   const syncCurrentUserProfile = useCallback(async (patch) => {
     let nextUser = null;
@@ -241,7 +264,16 @@ export function AuthProvider({ children }) {
           setToken(storedToken);
           setAuthUser(user);
           setUserProfile(mapApiUserToProfile(user));
-          await loadAssociations(storedToken);
+          // Con copia guardada se entra de inmediato, sin esperar a la red.
+          const cached = await loadCachedAssociations(user.id);
+          if (cached) {
+            applyAssociations(
+              cached,
+              await AsyncStorage.getItem(ACTIVE_ASSOC_KEY),
+            );
+            setAuthReady(true);
+          }
+          await loadAssociations(storedToken, user.id);
           syncPushToken();
         }
       } catch (error) {
@@ -252,7 +284,7 @@ export function AuthProvider({ children }) {
     };
 
     restoreSession();
-  }, [loadAssociations, syncPushToken]);
+  }, [applyAssociations, loadAssociations, syncPushToken]);
 
   const signIn = async ({ email, password }) => {
     setAuthBusy(true);
@@ -271,7 +303,7 @@ export function AuthProvider({ children }) {
       setToken(jwt);
       setAuthUser(user);
       setUserProfile(mapApiUserToProfile(user));
-      await loadAssociations(jwt);
+      await loadAssociations(jwt, user.id);
       syncPushToken();
     } finally {
       setAuthBusy(false);
@@ -307,7 +339,7 @@ export function AuthProvider({ children }) {
       setToken(jwt);
       setAuthUser(user);
       setUserProfile(mapApiUserToProfile(user));
-      await loadAssociations(jwt);
+      await loadAssociations(jwt, user.id);
       syncPushToken();
     } finally {
       setAuthBusy(false);
@@ -315,6 +347,7 @@ export function AuthProvider({ children }) {
   };
 
   const signOutUser = async () => {
+    sessionRef.current += 1;
     setAuthBusy(true);
     try {
       const refreshJwt = await getRefreshToken().catch(() => null);
@@ -322,6 +355,7 @@ export function AuthProvider({ children }) {
       resetSessionRefresh();
       await Promise.all([
         clearUnitsCache(),
+        clearCachedAssociations(),
         removeStoredToken(),
         removeRefreshToken(),
         AsyncStorage.removeItem(AUTH_USER_KEY),
@@ -351,7 +385,7 @@ export function AuthProvider({ children }) {
     setAuthBusy(true);
     try {
       await apiAcceptInvitation(pendingInvitation.token_invitacion);
-      await loadAssociations(token);
+      await loadAssociations(token, authUser?.id);
     } finally {
       setAuthBusy(false);
     }
@@ -376,7 +410,7 @@ export function AuthProvider({ children }) {
       signUp,
       syncCurrentUserProfile,
       token,
-      userProfile,
+      userProfile: profile,
     }),
     [
       activeAssociation,
@@ -390,7 +424,7 @@ export function AuthProvider({ children }) {
       setActiveAssociationId,
       syncCurrentUserProfile,
       token,
-      userProfile,
+      profile,
     ],
   );
 

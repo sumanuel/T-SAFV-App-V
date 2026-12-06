@@ -58,10 +58,39 @@ export default function WorkshopScreenHeader({
   rightAction,
   badgeIcon,
   badgeImageSource,
+  compact = false,
 }) {
   const { isDarkMode } = useTheme();
   const insets = useSafeAreaInsets();
   const headerTone = getHeaderTone(section, isDarkMode);
+
+  // Cabecera baja (volver + titulo) para pantallas de trabajo. Se usa dentro de
+  // un SafeAreaView, que ya deja el margen superior.
+  if (compact) {
+    return (
+      <LinearGradient
+        colors={headerTone.colors}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.compactSurface}
+      >
+        {onBack ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Volver"
+            onPress={onBack}
+            style={styles.heroIconButton}
+          >
+            <Ionicons color="#ffffff" name="arrow-back" size={rf(20)} />
+          </Pressable>
+        ) : null}
+        <View style={styles.titleWrap}>
+          <Text style={styles.compactTitle}>{title}</Text>
+          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        </View>
+      </LinearGradient>
+    );
+  }
 
   return (
     <View style={styles.wrapper}>
@@ -156,6 +185,14 @@ export default function WorkshopScreenHeader({
 
 const styles = StyleSheet.create({
   wrapper: { gap: spacing.sm },
+  compactSurface: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    borderRadius: borderRadius.lg,
+    padding: spacing.md,
+  },
+  compactTitle: { fontSize: rf(18), fontWeight: "800", color: "#ffffff" },
   topRow: {
     flexDirection: "row",
     alignItems: "center",

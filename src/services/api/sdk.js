@@ -5,6 +5,7 @@
  * estructura de respuesta { status, data } para compatibilidad directa.
  */
 import { API_BASE_URL } from "./config";
+import { translateApiMessage } from "./messages";
 import { notifySessionExpired } from "../auth/sessionExpiry";
 import { recoverFromUnauthorized } from "../auth/sessionRefresh";
 
@@ -37,7 +38,18 @@ async function attempt(method, path, body, token, binary) {
       ...options,
       signal: controller.signal,
     });
-    const data = await res.json().catch(() => null);
+    let isJson = true;
+    const data = await res.json().catch(() => {
+      isJson = false;
+      return null;
+    });
+    // La API siempre responde JSON. Un 2xx que no lo es viene de otro lado (portal
+    // de la red movil o del wifi, otro servidor): cuenta como sin conexion, para
+    // no dar por enviado algo que nunca llego.
+    if (!isJson && res.status >= 200 && res.status < 300)
+      return { status: 0, data: null };
+    if (res.status >= 400 && data?.message)
+      data.message = translateApiMessage(data.message);
     return { status: res.status, data };
   } finally {
     clearTimeout(timer);

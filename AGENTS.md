@@ -84,7 +84,7 @@ Superficies ya conectadas al backend real:
 
 ## Pitfalls
 
-- `src/services/api/apiClient.js` tiene `API_BASE_URL` fija. Si la app “falla sola”, revisa eso primero.
+- La URL de la API está en `src/services/api/config.js` (producción por defecto; `npm run start:local` usa la local). Si la app “falla sola”, revisa eso primero.
 - `AuthContext` todavía sintetiza una única entrada de `memberships` (con `workshopId` fijo) para compatibilidad con pantallas heredadas. No bases nuevas reglas de negocio en ella si puedes usar `activeAssociation`.
 - La pantalla para editar la asociación es `AssociationSettingsScreen.js`.
 - Si tocas invitaciones o membresías, revisa también el backend en `T-SAFV-API`, especialmente modelos de `asociacion`, `invitacion`, `export` y middleware de auth.

@@ -67,7 +67,10 @@ describe("apiClient (cliente de autenticacion)", () => {
     );
 
     await expect(apiClient.post("/api/auth/login", {})).rejects.toMatchObject({
-      response: { status: 400, data: { message: "Invalid credentials" } },
+      response: {
+        status: 400,
+        data: { message: "Correo o contraseña incorrectos." },
+      },
     });
   });
 

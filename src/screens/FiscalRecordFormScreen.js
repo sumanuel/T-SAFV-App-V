@@ -4,7 +4,6 @@ import {
   ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -20,8 +19,19 @@ import { useTheme } from "../context/ThemeContext";
 import { deletePhoto } from "../services/media/photoFiles";
 import { KINDS, newRequestId } from "../services/offline/outbox";
 import { submitRecord } from "../services/offline/submitRecord";
+import {
+  getControlPoint,
+  loadRecordDefaults,
+  saveRecordDefaults,
+} from "../services/fiscales/recordDefaults";
 import { listVehiclesWithCache } from "../services/vehicles/vehicleService";
+import {
+  exceededSeats,
+  recentPassMessage,
+  recentPassMinutes,
+} from "../utils/fiscalRecord";
 import { borderRadius, rf, spacing } from "../utils/responsive";
+import PassengerStepper from "./fiscalRecord/PassengerStepper";
 
 function getUnitLabel(unit) {
   return (
@@ -50,21 +60,12 @@ export default function FiscalRecordFormScreen({
   const [destino, setDestino] = useState("");
   const [pasajeros, setPasajeros] = useState("");
   const [photos, setPhotos] = useState([]);
+  const [passes, setPasses] = useState({});
+  const [openedAt] = useState(() => Date.now());
   const photosRef = useRef(photos);
   const handedOffRef = useRef(false);
-  const scrollRef = useRef(null);
-  const choferRef = useRef(null);
-  const origenRef = useRef(null);
   const destinoRef = useRef(null);
-  const pasajerosRef = useRef(null);
-
-  const focusField = (ref, y) => {
-    scrollRef.current?.scrollTo({
-      y: Math.max(y - spacing.lg, 0),
-      animated: true,
-    });
-    ref?.current?.focus?.();
-  };
+  const choferRef = useRef(null);
 
   useEffect(() => {
     photosRef.current = photos;
@@ -119,11 +120,39 @@ export default function FiscalRecordFormScreen({
     load();
   }, [asociacionId, initialUnit?.id, token]);
 
+  // Propone lo ultimo usado en este telefono; la primera vez, el origen es el
+  // punto de control del fiscal. Nunca pisa lo que ya se haya escrito.
+  useEffect(() => {
+    if (!asociacionId) return undefined;
+    let cancelled = false;
+
+    const prefill = async () => {
+      const saved = await loadRecordDefaults(authUser?.id, asociacionId);
+      if (cancelled) return;
+      setPasses(saved.passes || {});
+      if (saved.destino) setDestino((current) => current || saved.destino);
+      const start =
+        saved.origen ||
+        (await getControlPoint(token, asociacionId, authUser?.id));
+      if (!cancelled && start) setOrigen((current) => current || start);
+    };
+
+    prefill();
+    return () => {
+      cancelled = true;
+    };
+  }, [asociacionId, authUser?.id, token]);
+
+  // La unidad elegida desde Inicio se muestra sin esperar a que cargue la lista.
   const selectedUnit = useMemo(
     () =>
-      units.find((unit) => String(unit.id) === String(selectedUnitId)) || null,
-    [selectedUnitId, units],
+      units.find((unit) => String(unit.id) === String(selectedUnitId)) ||
+      (String(initialUnit?.id) === String(selectedUnitId) ? initialUnit : null),
+    [initialUnit, selectedUnitId, units],
   );
+
+  const recentMinutes = recentPassMinutes(selectedUnit, passes, openedAt);
+  const seatsExceeded = exceededSeats(pasajeros, selectedUnit);
 
   const handleSubmit = async () => {
     if (!asociacionId || !selectedUnitId) {
@@ -162,6 +191,15 @@ export default function FiscalRecordFormScreen({
         fallbackMessage: "No se pudo guardar la fiscalización.",
       });
 
+      if (result.outcome !== "rejected") {
+        await saveRecordDefaults(authUser?.id, asociacionId, {
+          origen: payload.origen,
+          destino: payload.destino,
+          unidadId: payload.unidad_id,
+          capturedAt,
+        });
+      }
+
       if (result.outcome === "rejected") {
         handedOffRef.current = false;
         Alert.alert("Error", result.message);
@@ -193,24 +231,25 @@ export default function FiscalRecordFormScreen({
     }
   };
 
+  const card = [
+    styles.formCard,
+    { backgroundColor: colors.cardBackground, borderColor: colors.border },
+  ];
+
   return (
     <SafeAreaView
       edges={["top", "left", "right"]}
       style={[styles.safe, { backgroundColor: colors.background }]}
     >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={{ flex: 1 }}
-      >
+      <KeyboardAvoidingView behavior="padding" style={styles.safe}>
         <ScrollView
-          ref={scrollRef}
           contentContainerStyle={styles.container}
           keyboardShouldPersistTaps="handled"
         >
           <WorkshopScreenHeader
+            compact
             onBack={onBack}
             section="Fiscalización"
-            badgeIcon="clipboard-outline"
             title="Registrar fiscalización"
             subtitle={activeAssociation?.nombre || "Sin asociación activa"}
           />
@@ -221,23 +260,8 @@ export default function FiscalRecordFormScreen({
             </Text>
           ) : null}
 
-          <View
-            style={[
-              styles.formCard,
-              {
-                backgroundColor: colors.cardBackground,
-                borderColor: colors.border,
-              },
-            ]}
-          >
-            <Text
-              style={[styles.sectionLabel, { color: colors.textSecondary }]}
-            >
-              Unidad
-            </Text>
-            {loading ? (
-              <ActivityIndicator color={colors.primary} size="small" />
-            ) : initialUnit ? null : units.length ? (
+          <View style={card}>
+            {!initialUnit && units.length ? (
               <View style={styles.unitChipWrap}>
                 {units.map((unit) => {
                   const selected = String(unit.id) === String(selectedUnitId);
@@ -252,10 +276,10 @@ export default function FiscalRecordFormScreen({
                         styles.unitChip,
                         {
                           backgroundColor: selected
-                            ? colors.primary
+                            ? colors.primaryStrong
                             : colors.cardMuted,
                           borderColor: selected
-                            ? colors.primary
+                            ? colors.primaryStrong
                             : colors.border,
                         },
                       ]}
@@ -272,92 +296,67 @@ export default function FiscalRecordFormScreen({
                   );
                 })}
               </View>
+            ) : null}
+
+            {selectedUnit ? (
+              <View style={styles.unitSummary}>
+                <View style={styles.unitSummaryRow}>
+                  <Text style={[styles.unitNumber, { color: colors.primary }]}>
+                    U-{selectedUnit.numero_unidad || selectedUnit.id}
+                  </Text>
+                  <Text style={[styles.unitPlate, { color: colors.text }]}>
+                    {selectedUnit.placa || "Sin placa"}
+                  </Text>
+                </View>
+                <Text
+                  style={[styles.helpText, { color: colors.textSecondary }]}
+                >
+                  {[
+                    getUnitLabel(selectedUnit),
+                    selectedUnit.numero_puestos
+                      ? `${selectedUnit.numero_puestos} puestos`
+                      : null,
+                    [
+                      selectedUnit.propietario_nombre,
+                      selectedUnit.propietario_apellido,
+                    ]
+                      .filter(Boolean)
+                      .join(" "),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </Text>
+              </View>
+            ) : loading ? (
+              <ActivityIndicator color={colors.primary} size="small" />
             ) : (
               <Text style={[styles.helpText, { color: colors.textSecondary }]}>
                 No hay unidades activas para fiscalizar.
               </Text>
             )}
 
-            {selectedUnit ? (
-              <View
-                style={[
-                  styles.unitSummary,
-                  {
-                    backgroundColor: colors.cardMuted,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Text style={[styles.unitSummaryTitle, { color: colors.text }]}>
-                  {getUnitLabel(selectedUnit)}
-                </Text>
-                <Text
-                  style={[styles.unitSummaryAccent, { color: colors.accent }]}
-                >
-                  Placa: {selectedUnit.placa || "Sin placa"}
-                </Text>
-                <Text
-                  style={[styles.unitSummaryCode, { color: colors.primary }]}
-                >
-                  Unidad N° {selectedUnit.numero_unidad || selectedUnit.id}
-                </Text>
-                <Text
-                  style={[
-                    styles.unitSummaryMeta,
-                    { color: colors.textSecondary },
-                  ]}
-                >
-                  Propietario:{" "}
-                  {[
-                    selectedUnit.propietario_nombre,
-                    selectedUnit.propietario_apellido,
-                  ]
-                    .filter(Boolean)
-                    .join(" ") || "Sin propietario"}
-                </Text>
-                <Text
-                  style={[
-                    styles.unitSummaryMeta,
-                    { color: colors.textSecondary },
-                  ]}
-                >
-                  Chofer actual:{" "}
-                  {selectedUnit.ultimo_chofer ||
-                    selectedUnit.chofer ||
-                    "Sin chofer"}
-                </Text>
-              </View>
+            {recentMinutes !== null ? (
+              <Warning
+                colors={colors}
+                message={recentPassMessage(recentMinutes)}
+              />
             ) : null}
           </View>
 
-          <View
-            style={[
-              styles.formCard,
-              {
-                backgroundColor: colors.cardBackground,
-                borderColor: colors.border,
-              },
-            ]}
-          >
-            <Text
-              style={[styles.sectionLabel, { color: colors.textSecondary }]}
-            >
-              Datos de fiscalización
+          <View style={card}>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>
+              Pasajeros
             </Text>
-            <Field
-              colors={colors}
-              label="Chofer"
-              value={chofer}
-              onChangeText={setChofer}
-              placeholder="Nombre del chofer"
-              autoCapitalize="words"
-              inputRef={choferRef}
-              returnKeyType="next"
-              onFocus={() =>
-                scrollRef.current?.scrollTo({ y: 420, animated: true })
-              }
-              onSubmitEditing={() => focusField(origenRef, 500)}
-            />
+            <PassengerStepper value={pasajeros} onChange={setPasajeros} />
+            {seatsExceeded ? (
+              <Warning
+                colors={colors}
+                message={`Supera los ${seatsExceeded} puestos de la unidad. Puedes guardar igual.`}
+              />
+            ) : null}
+          </View>
+
+          <View style={card}>
             <Field
               colors={colors}
               label="Origen"
@@ -365,12 +364,9 @@ export default function FiscalRecordFormScreen({
               onChangeText={setOrigen}
               placeholder="Punto de salida"
               autoCapitalize="sentences"
-              inputRef={origenRef}
+              selectTextOnFocus
               returnKeyType="next"
-              onFocus={() =>
-                scrollRef.current?.scrollTo({ y: 500, animated: true })
-              }
-              onSubmitEditing={() => focusField(destinoRef, 580)}
+              onSubmitEditing={() => destinoRef.current?.focus()}
             />
             <Field
               colors={colors}
@@ -379,39 +375,25 @@ export default function FiscalRecordFormScreen({
               onChangeText={setDestino}
               placeholder="Punto de destino"
               autoCapitalize="sentences"
+              selectTextOnFocus
               inputRef={destinoRef}
               returnKeyType="next"
-              onFocus={() =>
-                scrollRef.current?.scrollTo({ y: 580, animated: true })
-              }
-              onSubmitEditing={() => focusField(pasajerosRef, 660)}
+              onSubmitEditing={() => choferRef.current?.focus()}
             />
             <Field
               colors={colors}
-              label="Pasajeros"
-              value={pasajeros}
-              onChangeText={(value) =>
-                setPasajeros(value.replace(/[^0-9]/g, ""))
-              }
-              placeholder="0"
-              keyboardType="numeric"
-              inputRef={pasajerosRef}
+              label="Chofer"
+              value={chofer}
+              onChangeText={setChofer}
+              placeholder="Nombre del chofer"
+              autoCapitalize="words"
+              selectTextOnFocus
+              inputRef={choferRef}
               returnKeyType="done"
-              onFocus={() =>
-                scrollRef.current?.scrollTo({ y: 660, animated: true })
-              }
             />
           </View>
 
-          <View
-            style={[
-              styles.formCard,
-              {
-                backgroundColor: colors.cardBackground,
-                borderColor: colors.border,
-              },
-            ]}
-          >
+          <View style={card}>
             <PhotoAttachment
               photos={photos}
               onChange={setPhotos}
@@ -421,13 +403,20 @@ export default function FiscalRecordFormScreen({
               disabled={submitting}
             />
           </View>
+        </ScrollView>
 
+        {/* Fuera del scroll: Guardar queda siempre a la vista. */}
+        <View style={styles.footer}>
           <Pressable
+            accessibilityRole="button"
             onPress={handleSubmit}
             disabled={submitting || !selectedUnitId}
             style={[
               styles.submitBtn,
-              { backgroundColor: submitting ? colors.border : colors.accent },
+              {
+                backgroundColor: colors.primaryStrong,
+                opacity: submitting || !selectedUnitId ? 0.6 : 1,
+              },
             ]}
           >
             {submitting ? (
@@ -436,7 +425,7 @@ export default function FiscalRecordFormScreen({
               <>
                 <Ionicons
                   name="checkmark-circle-outline"
-                  size={rf(18)}
+                  size={rf(24)}
                   color={colors.white}
                 />
                 <Text style={[styles.submitText, { color: colors.white }]}>
@@ -445,9 +434,23 @@ export default function FiscalRecordFormScreen({
               </>
             )}
           </Pressable>
-        </ScrollView>
+        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+function Warning({ colors, message }) {
+  return (
+    <View
+      accessibilityRole="alert"
+      style={[styles.warning, { borderColor: colors.warning }]}
+    >
+      <Ionicons name="warning" size={rf(20)} color={colors.warning} />
+      <Text style={[styles.warningText, { color: colors.text }]}>
+        {message}
+      </Text>
+    </View>
   );
 }
 
@@ -480,39 +483,46 @@ const styles = StyleSheet.create({
   container: {
     padding: spacing.md,
     gap: spacing.md,
-    paddingBottom: spacing.xxl * 2,
+    paddingBottom: spacing.xl,
   },
   formCard: {
     borderWidth: 1,
     borderRadius: borderRadius.xl,
-    padding: spacing.lg,
+    padding: spacing.md,
     gap: spacing.md,
-  },
-  sectionLabel: {
-    fontSize: rf(11),
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 0.6,
   },
   unitChipWrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   unitChip: {
     borderWidth: 1,
     borderRadius: borderRadius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
   },
-  unitChipText: { fontSize: rf(12), fontWeight: "800" },
-  unitSummary: {
-    borderWidth: 1,
-    borderRadius: borderRadius.lg,
-    padding: spacing.md,
-    gap: spacing.xs,
+  unitChipText: { fontSize: rf(14), fontWeight: "800" },
+  unitSummary: { gap: spacing.xs },
+  unitSummaryRow: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    flexWrap: "wrap",
+    gap: spacing.md,
   },
-  unitSummaryTitle: { fontSize: rf(16), fontWeight: "800" },
-  unitSummaryAccent: { fontSize: rf(16), fontWeight: "900" },
-  unitSummaryCode: { fontSize: rf(14), fontWeight: "800" },
-  unitSummaryMeta: { fontSize: rf(12), lineHeight: rf(18) },
+  unitNumber: { fontSize: rf(30), fontWeight: "900" },
+  unitPlate: { fontSize: rf(22), fontWeight: "800" },
   helpText: { fontSize: rf(13), lineHeight: rf(19) },
+  warning: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    borderWidth: 2,
+    borderRadius: borderRadius.md,
+    padding: spacing.md,
+  },
+  warningText: {
+    flex: 1,
+    fontSize: rf(13),
+    fontWeight: "700",
+    lineHeight: rf(19),
+  },
   fieldWrap: { gap: spacing.xs },
   label: {
     fontSize: rf(12),
@@ -525,17 +535,18 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.lg,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    fontSize: rf(14),
-    minHeight: rf(44),
+    fontSize: rf(17),
+    minHeight: rf(52),
   },
+  footer: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   submitBtn: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: spacing.sm,
     borderRadius: borderRadius.xl,
-    minHeight: rf(52),
+    minHeight: rf(62),
     paddingHorizontal: spacing.lg,
   },
-  submitText: { fontSize: rf(15), fontWeight: "800" },
+  submitText: { fontSize: rf(18), fontWeight: "900" },
 });

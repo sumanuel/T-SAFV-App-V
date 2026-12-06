@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   listMyVehicles,
-  listVehicles,
+  listVehiclesWithCache,
+  readCachedUnits,
 } from "../services/vehicles/vehicleService";
 
 // Unidades de la asociacion activa: todas para administracion/fiscales, solo las
 // propias para el propietario. Recarga al cambiar de asociacion o de rol.
+// Sin conexion, administracion/fiscales ven la ultima lista guardada (fromCache)
+// para poder seguir registrando fiscalizaciones.
 export function useUnits({ token, associationId, isOwner, onError }) {
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [fromCache, setFromCache] = useState(false);
 
   // El token se lee por referencia: renovarlo no debe volver a descargar la lista.
   const tokenRef = useRef(token);
@@ -22,10 +26,19 @@ export function useUnits({ token, associationId, isOwner, onError }) {
     if (!associationId) return;
     setLoading(true);
     try {
-      const data = isOwner
-        ? await listMyVehicles(tokenRef.current, associationId)
-        : await listVehicles(tokenRef.current, associationId);
-      setVehicles(data);
+      // Con senal mala la red puede tardar 30 s: mientras tanto se muestra la
+      // lista guardada.
+      const saved = isOwner ? null : await readCachedUnits(associationId);
+      if (saved?.length) {
+        setVehicles(saved);
+        setLoading(false);
+      }
+      const result = isOwner
+        ? { units: await listMyVehicles(tokenRef.current, associationId) }
+        : await listVehiclesWithCache(tokenRef.current, associationId);
+      setVehicles(result.units);
+      setFromCache(Boolean(result.fromCache));
+      if (result.failed) onErrorRef.current?.();
     } catch (error) {
       onErrorRef.current?.(error);
     } finally {
@@ -37,5 +50,5 @@ export function useUnits({ token, associationId, isOwner, onError }) {
     refresh();
   }, [refresh]);
 
-  return { vehicles, loading, refresh };
+  return { vehicles, loading, fromCache, refresh };
 }

@@ -259,7 +259,13 @@ export default function AssociationSettingsScreen({ onBack, userProfile }) {
               />
 
               <Pressable
-                disabled={submitting || authBusy || !activeAssociationId}
+                // Sin el logo (copia sin conexion), guardar lo borraria.
+                disabled={
+                  submitting ||
+                  authBusy ||
+                  !activeAssociationId ||
+                  activeAssociation?.logo_omitted
+                }
                 onPress={handleSave}
                 style={[
                   styles.primaryAction,

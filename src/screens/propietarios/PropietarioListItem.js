@@ -8,10 +8,8 @@ import { describeUnit, getFullName } from "../../utils/propietarios";
 export default function PropietarioListItem({
   propietario,
   canEdit,
-  canDelete,
   onOpen,
   onEdit,
-  onDelete,
   onOpenVehicle,
 }) {
   const { colors } = useTheme();
@@ -57,26 +55,6 @@ export default function PropietarioListItem({
                 color={colors.text}
               />
             </Pressable>
-            {canDelete ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Eliminar propietario"
-                onPress={onDelete}
-                style={[
-                  styles.iconAction,
-                  {
-                    backgroundColor: colors.cardMuted,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="trash-outline"
-                  size={rf(18)}
-                  color={colors.danger}
-                />
-              </Pressable>
-            ) : null}
           </View>
         ) : null}
       </View>

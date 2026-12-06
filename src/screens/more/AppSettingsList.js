@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 import { borderRadius, rf, spacing } from "../../utils/responsive";
+import { confirmSignOut } from "../../utils/confirmSignOut";
 
 // Preferencias de este dispositivo: onboarding, tema, huella y cerrar sesion.
 export default function AppSettingsList({
@@ -74,7 +75,7 @@ export default function AppSettingsList({
       ) : null}
 
       <Pressable
-        onPress={onSignOut}
+        onPress={() => confirmSignOut(onSignOut)}
         style={[styles.actionRow, { backgroundColor: colors.cardMuted }]}
       >
         <View style={styles.actionCopy}>

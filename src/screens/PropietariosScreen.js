@@ -338,13 +338,11 @@ export default function PropietariosScreen({
           <PropietarioListItem
             propietario={item}
             canEdit={canManageOwners || isOwnerSelfService}
-            canDelete={canManageOwners}
             onOpen={() => {
               setSelectedPropietario(item);
               setScreenMode(SCREEN_MODES.DETAIL);
             }}
             onEdit={() => onOpenPropietarioForm?.(item, {})}
-            onDelete={() => handleDelete(item)}
             onOpenVehicle={(vehicle) => onOpenVehicleForm?.(item, vehicle)}
           />
         )}

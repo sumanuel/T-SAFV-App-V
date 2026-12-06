@@ -67,7 +67,7 @@ export default function WorkshopHomeScreen({
   const isFiscalUser = currentRole === "fiscal";
   const isOwnerUser = currentRole === "owner";
 
-  const { vehicles, loading } = useUnits({
+  const { vehicles, loading, fromCache } = useUnits({
     token,
     associationId: activeAssociation?.id,
     isOwner: isOwnerUser,
@@ -239,6 +239,11 @@ export default function WorkshopHomeScreen({
             <Text style={[styles.sectionTitle, { color: colors.text }]}>
               Unidades activas
             </Text>
+            {fromCache ? (
+              <Text style={[styles.offlineNotice, { color: colors.warning }]}>
+                Sin conexión: se muestran las unidades guardadas la última vez.
+              </Text>
+            ) : null}
             <View
               style={[
                 styles.searchPanel,
@@ -315,6 +320,11 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl * 2,
   },
   listHeader: { gap: spacing.md },
+  offlineNotice: {
+    fontSize: rf(12),
+    fontWeight: "600",
+    paddingHorizontal: spacing.xs,
+  },
   sectionTitle: {
     fontSize: rf(15),
     fontWeight: "800",

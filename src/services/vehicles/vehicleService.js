@@ -29,6 +29,16 @@ export async function clearUnitsCache() {
   }
 }
 
+// Ultima lista descargada; null si no hay o no se puede leer.
+export async function readCachedUnits(asociacionId) {
+  try {
+    const cached = await AsyncStorage.getItem(unitsCacheKey(asociacionId));
+    return cached ? JSON.parse(cached) : null;
+  } catch {
+    return null;
+  }
+}
+
 // Unidades de la asociacion con respaldo local: si no hay conexion se usa la
 // ultima lista descargada, para poder seguir registrando fiscalizaciones.
 export async function listVehiclesWithCache(token, asociacionId) {
@@ -44,14 +54,8 @@ export async function listVehiclesWithCache(token, asociacionId) {
     return { units, fromCache: false, failed: false };
   }
 
-  try {
-    const cached = await AsyncStorage.getItem(unitsCacheKey(asociacionId));
-    if (cached) {
-      return { units: JSON.parse(cached), fromCache: true, failed: false };
-    }
-  } catch {
-    // cache ilegible: se trata como sin cache
-  }
+  const cached = await readCachedUnits(asociacionId);
+  if (cached) return { units: cached, fromCache: true, failed: false };
   return { units: [], fromCache: false, failed: true };
 }
 

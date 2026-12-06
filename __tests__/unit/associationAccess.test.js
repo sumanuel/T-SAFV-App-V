@@ -1,9 +1,11 @@
 import {
   canManageInvitations,
   getAdminActionState,
+  getProfileForAssociation,
   getRoleLabel,
   getVisibleAdminItems,
   isAssociationCreator,
+  toAppRole,
 } from "../../src/utils/associationAccess";
 
 const admin = { role: "administrator", uid: "7" };
@@ -23,6 +25,37 @@ describe("getRoleLabel", () => {
   it("un rol desconocido o ausente es 'Sin rol'", () => {
     expect(getRoleLabel("mechanic")).toBe("Sin rol");
     expect(getRoleLabel(undefined)).toBe("Sin rol");
+  });
+});
+
+describe("toAppRole", () => {
+  it("traduce los roles de la API", () => {
+    expect(toAppRole("ADMIN")).toBe("administrator");
+    expect(toAppRole("FISCAL")).toBe("fiscal");
+    expect(toAppRole("PROPIETARIO")).toBe("owner");
+    expect(toAppRole(undefined)).toBe("administrator");
+  });
+});
+
+describe("getProfileForAssociation", () => {
+  it("manda el rol de la asociacion activa, no el global del usuario", () => {
+    expect(getProfileForAssociation(admin, { rol: "FISCAL" })).toEqual({
+      ...admin,
+      role: "fiscal",
+    });
+    expect(getProfileForAssociation(fiscal, { rol: "PROPIETARIO" }).role).toBe(
+      "owner",
+    );
+  });
+
+  it("sin asociacion o sin rol conserva el perfil tal cual", () => {
+    expect(getProfileForAssociation(fiscal, null)).toBe(fiscal);
+    expect(getProfileForAssociation(fiscal, { id: 1 })).toBe(fiscal);
+    expect(getProfileForAssociation(null, { rol: "ADMIN" })).toBeNull();
+  });
+
+  it("si el rol coincide devuelve el mismo objeto (no provoca renders)", () => {
+    expect(getProfileForAssociation(fiscal, { rol: "FISCAL" })).toBe(fiscal);
   });
 });
 

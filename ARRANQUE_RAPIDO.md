@@ -11,19 +11,46 @@
 
 ## URL de la API
 
-Se define en `src/services/api/apiClient.js` (`API_BASE_URL`). Por defecto apunta a producción
-(`https://t-safv.system-meek.com`). Para desarrollo local cámbiala temporalmente:
+Se define en `src/services/api/config.js`. Por defecto apunta a producción
+(`https://t-safv.system-meek.com`); la variable `EXPO_PUBLIC_API_URL` la reemplaza.
 
-```js
-// Emulador Android
-export const API_BASE_URL = "http://10.0.2.2:3000";
+## Trabajar en local
 
-// Dispositivo físico (misma red WiFi)
-export const API_BASE_URL = "http://192.168.1.10:3000";
+Requiere PostgreSQL instalado. No usa ni toca la base de producción.
 
-// iOS Simulator
-export const API_BASE_URL = "http://localhost:3000";
+1. En **T-SAFV-API**, levantar la base y la API locales (la primera vez crea la base en `T-SAFV/local-db`):
+
+   ```bash
+   npm run local
+   ```
+
+2. En otra terminal de **T-SAFV-API**, cargar datos de ejemplo (una sola vez). Los usuarios de prueba están en
+   `scripts/local/seed.js`:
+
+   ```bash
+   npm run local:seed
+   ```
+
+3. En **T-SAFV-App-V**, con el emulador abierto:
+
+   ```bash
+   npm run start:local
+   ```
+
+   Con un teléfono en la misma red: `npm run local -- --lan` en la API y
+   `npm run start:local -- --lan <IP de este equipo>` en la app.
+
+Para apagar la base: `npm run local:stop`.
+
+Si otro proyecto ya usa el puerto 3000, define el mismo puerto libre en **las dos** terminales antes de
+arrancar (PowerShell):
+
+```powershell
+$env:LOCAL_API_PORT = "3010"
 ```
+
+No cambies una misma instalación de la app entre local y producción: lo pendiente de enviar sin conexión
+se enviaría al otro servidor.
 
 ## Instalación y desarrollo
 

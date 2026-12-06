@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../context/ThemeContext";
 import { authenticateWithBiometrics } from "../services/security/biometricAuthService";
 import { borderRadius, rf, spacing } from "../utils/responsive";
+import { confirmSignOut } from "../utils/confirmSignOut";
 
 export default function BiometricLockScreen({ onUnlock, onSignOut }) {
   const { colors } = useTheme();
@@ -85,7 +86,10 @@ export default function BiometricLockScreen({ onUnlock, onSignOut }) {
         </Pressable>
 
         {onSignOut ? (
-          <Pressable onPress={onSignOut} style={styles.signOutBtn}>
+          <Pressable
+            onPress={() => confirmSignOut(onSignOut)}
+            style={styles.signOutBtn}
+          >
             <Text style={[styles.signOutText, { color: colors.textSecondary }]}>
               Cerrar sesión
             </Text>
